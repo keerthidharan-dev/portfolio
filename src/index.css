@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 220 25% 8%;
+    --foreground: 0 0% 95%;
+
+    --card: 220 20% 12%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 220 20% 12%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 0 84% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 20% 18%;
+    --secondary-foreground: 0 0% 95%;
+
+    --muted: 220 15% 20%;
+    --muted-foreground: 0 0% 60%;
+
+    --accent: 175 70% 50%;
+    --accent-foreground: 220 25% 8%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 20% 20%;
+    --input: 220 20% 18%;
+    --ring: 0 84% 60%;
+
+    --radius: 0.75rem;
+
+    /* Custom portfolio colors */
+    --power-red: 0 84% 60%;
+    --power-glow: 0 100% 50%;
+    --cyber-cyan: 175 70% 50%;
+    --cyber-purple: 270 70% 60%;
+    --mobile-frame: 220 15% 15%;
+    
+    /* Gradients */
+    --gradient-bg: linear-gradient(135deg, hsl(220, 25%, 8%), hsl(220, 25%, 5%));
+    --gradient-card: linear-gradient(135deg, hsl(220, 20%, 12%), hsl(220, 20%, 10%));
+    --gradient-power: linear-gradient(135deg, hsl(0, 84%, 60%), hsl(0, 100%, 50%));
+    
+    /* Shadows */
+    --shadow-power: 0 0 30px hsl(var(--power-glow) / 0.6);
+    --shadow-card: 0 10px 30px hsl(220, 25%, 5% / 0.5);
+    --shadow-glow: 0 0 20px hsl(var(--cyber-cyan) / 0.3);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+  
+  /* Custom scrollbar styles */
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.3);
+    border-radius: 3px;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.5);
+  }
+}
